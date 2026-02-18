@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Photo Editor</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="wrapper">
+
+    <h2>Photo Editor</h2>
+
+    <div class="editor-area">
+
+        <div class="controls">
+            <input type="file" id="imgUp" accept="image/*">
+
+            <div class="slider-group">
+                <label>Bright <span id="brightVal">100</span>%</label>
+                <input type="range" id="bright" min="0" max="200" value="100">
+            </div>
+
+            <div class="slider-group">
+                <label>Sat <span id="satVal">100</span>%</label>
+                <input type="range" id="sat" min="0" max="200" value="100">
+            </div>
+
+            <div class="slider-group">
+                <label>Gray <span id="grayVal">0</span>%</label>
+                <input type="range" id="gray" min="0" max="100" value="0">
+            </div>
+
+            <div class="slider-group">
+                <label>Inv <span id="invVal">0</span>%</label>
+                <input type="range" id="inv" min="0" max="100" value="0">
+            </div>
+
+            <div class="slider-group">
+                <label>Sep <span id="sepVal">0</span>%</label>
+                <input type="range" id="sep" min="0" max="100" value="0">
+            </div>
+
+            <div class="slider-group">
+                <label>Blur <span id="blurVal">0</span>px</label>
+                <input type="range" id="blur" min="0" max="10" value="0">
+            </div>
+
+            <div class="slider-group">
+                <label>Rot <span id="rotVal">0</span>°</label>
+                <input type="range" id="rot" min="0" max="360" value="0">
+            </div>
+
+            <div class="btn-group">
+                <button onclick="rotateLeft()">⟲</button>
+                <button onclick="rotateRight()">⟳</button>
+            </div>
+
+            <div class="btn-group">
+                <button onclick="flipH()">Flip H</button>
+                <button onclick="flipV()">Flip V</button>
+            </div>
+
+            <div class="bottom-btns">
+                <button class="resetBtn" onclick="resetImage()">Reset</button>
+                <button class="saveBtn" onclick="saveImage()">Save</button>
+            </div>
+
+            <div class="undo-redo">
+                <button id="undoBtn" onclick="undo()" disabled>Undo</button>
+                <button id="redoBtn" onclick="redo()" disabled>Redo</button>
+            </div>
+
+        </div>
+
+        <div class="canvas-area">
+            <canvas id="canvas"></canvas>
+        </div>
+
+        <div class="history-area">
+            <h3>History</h3>
+            <ul id="historyList"></ul>
+        </div>
+
+    </div>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
